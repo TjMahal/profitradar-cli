@@ -9,30 +9,30 @@ class Product:
 
     @property
     def name(self):
-            return self.name
+            return self._name
 
     @name.setter
     def name(self, value):
             value = str(value).strip()
             if not value:
                 raise ValueError("Name cannot be empty")
-            self.name = value
+            self._name = value
 
     @property
     def buy_price(self):
-            return self.buy_price
+            return self._buy_price
 
     @buy_price.setter
     def buy_price(self, value):
-            self.buy_price = non_negative_number(value, "Buying price")
+            self._buy_price = non_negative_number(value, "Buying price")
 
     @property
     def sell_price(self):
-            return self.sell_price
+            return self._sell_price
 
     @sell_price.setter
     def sell_price(self, value):
-            self.sell_price = non_negative_number(value, "Selling price")
+            self._sell_price = non_negative_number(value, "Selling price")
 
     @property
     def stock(self):
@@ -56,3 +56,16 @@ class Product:
         if quantity <= 0:
             raise ValueError("Quantity must be at least 1")
         self.stock = self._stock + quantity
+
+    @property
+    def profit_per_unit(self):
+        return self._sell_price - self._buy_price
+
+    @property
+    def margin(self):
+        if self._sell_price == 0:
+            return 0.0
+        return (self.profit_per_unit / self._sell_price) * 100
+
+    def __str__(self):
+        return f"{self._name} | buy {self._buy_price:g} | f""sell {self._sell_price:g} | stock {self._stock}"
