@@ -68,4 +68,4 @@ class Product:
         return (self.profit_per_unit / self._sell_price) * 100
 
     def __str__(self):
-        return f"{self._name} | buy {self._buy_price:g} | f""sell {self._sell_price:g} | stock {self._stock}"
+        return f"{self._name} | buy {self._buy_price:g} | " f"sell {self._sell_price:g} | stock {self._stock}"
