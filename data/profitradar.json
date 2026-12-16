@@ -1,0 +1,119 @@
+{
+  "name": "Njeri's Duka",
+  "products": [
+    {
+      "name": "Sugar 1kg",
+      "buy_price": 150.0,
+      "sell_price": 190.0,
+      "stock": 20
+    },
+    {
+      "name": "Cooking oil 1L",
+      "buy_price": 280.0,
+      "sell_price": 300.0,
+      "stock": 25
+    },
+    {
+      "name": "Maize flour 2kg",
+      "buy_price": 135.0,
+      "sell_price": 160.0,
+      "stock": 4
+    },
+    {
+      "name": "Bread 400g",
+      "buy_price": 55.0,
+      "sell_price": 65.0,
+      "stock": 20
+    },
+    {
+      "name": "Milk 500ml",
+      "buy_price": 50.0,
+      "sell_price": 60.0,
+      "stock": 10
+    }
+  ],
+  "sales": [
+    {
+      "date": "2026-12-10",
+      "items": [
+        {
+          "product": "Sugar 1kg",
+          "quantity": 25,
+          "sell_price": 190.0,
+          "buy_price": 150.0
+        },
+        {
+          "product": "Cooking oil 1L",
+          "quantity": 15,
+          "sell_price": 300.0,
+          "buy_price": 280.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "product": "Maize flour 2kg",
+          "quantity": 10,
+          "sell_price": 160.0,
+          "buy_price": 135.0
+        },
+        {
+          "product": "Bread 400g",
+          "quantity": 30,
+          "sell_price": 65.0,
+          "buy_price": 55.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "items": [
+        {
+          "product": "Maize flour 2kg",
+          "quantity": 6,
+          "sell_price": 160.0,
+          "buy_price": 135.0
+        },
+        {
+          "product": "Milk 500ml",
+          "quantity": 20,
+          "sell_price": 60.0,
+          "buy_price": 50.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "product": "Sugar 1kg",
+          "quantity": 15,
+          "sell_price": 190.0,
+          "buy_price": 150.0
+        }
+      ]
+    }
+  ],
+  "expenses": [
+    {
+      "date": "2026-12-11",
+      "category": "Transport",
+      "amount": 600.0,
+      "note": ""
+    },
+    {
+      "date": "2026-12-12",
+      "category": "Electricity",
+      "amount": 450.0,
+      "note": ""
+    },
+    {
+      "date": "2026-12-12",
+      "category": "Packaging",
+      "amount": 300.0,
+      "note": ""
+    }
+  ]
+}
