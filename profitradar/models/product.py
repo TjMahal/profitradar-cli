@@ -73,20 +73,16 @@ class Product:
 
         @property
     def sale_items(self):
-        """Every SaleItem that includes this product (a copy of the list)."""
         return list(self._sale_items)
 
     @property
     def sales(self):
-        """Every Sale this product appears in (many-to-many)."""
         return [item.sale for item in self._sale_items]
 
     def link_sale_item(self, item):
-        """Called by Sale when an item for this product is added."""
         self._sale_items.append(item)
 
     def to_dict(self):
-        """Turn the product into a JSON-friendly dictionary."""
         return {
             "name": self._name,
             "buy_price": self._buy_price,

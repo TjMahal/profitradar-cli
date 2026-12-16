@@ -42,3 +42,12 @@ class Expense(Transaction):
         if self._note:
             text += f" ({self._note})"
         return text
+
+        def to_dict(self):
+        return {
+            "date": self.date.isoformat(),
+            "category": self._category,
+            "amount": self._amount,
+            "note": self._note,
+        }
+    
