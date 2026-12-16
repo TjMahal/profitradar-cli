@@ -3,8 +3,6 @@ from profitradar.models.transaction import Transaction
 
 
 class Sale(Transaction):
-    """A customer purchase. One sale has many items (one-to-many)."""
-
     def __init__(self, transaction_date=None):
         super().__init__(transaction_date)
         self._items = []
@@ -30,13 +28,11 @@ class Sale(Transaction):
         return self.amount - self.cost
 
     def link_item(self, item):
-        """Attach an existing SaleItem. Used when loading; does not touch stock."""
         item.sale = self
         self._items.append(item)
         item.product.link_sale_item(item)
 
     def add_item(self, product, quantity):
-        """Record a sale of `quantity` units of `product` and reduce its stock."""
         item = SaleItem(product, quantity)
         product.reduce_stock(item.quantity)
         self.link_item(item)

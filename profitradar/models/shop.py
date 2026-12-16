@@ -5,8 +5,6 @@ from profitradar.models.sale_item import SaleItem
 
 
 class Shop:
-    """The shop owns many products, many sales and many expenses (one-to-many)."""
-
     def __init__(self, name="My Shop"):
         self.name = name
         self._products = []
