@@ -71,7 +71,7 @@ class Product:
     def __str__(self):
         return f"{self._name} | buy {self._buy_price:g} | " f"sell {self._sell_price:g} | stock {self._stock}"
 
-        @property
+    @property
     def sale_items(self):
         return list(self._sale_items)
 
