@@ -1,8 +1,6 @@
 import datetime
 
-
 class Transaction:
-
     def __init__(self, transaction_date=None):
         self.date = transaction_date
 
