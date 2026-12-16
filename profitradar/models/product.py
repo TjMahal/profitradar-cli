@@ -6,6 +6,7 @@ class Product:
         self.buy_price = buy_price
         self.sell_price = sell_price
         self.stock = stock
+        self._sale_items = []
 
     @property
     def name(self):
@@ -69,3 +70,26 @@ class Product:
 
     def __str__(self):
         return f"{self._name} | buy {self._buy_price:g} | " f"sell {self._sell_price:g} | stock {self._stock}"
+
+        @property
+    def sale_items(self):
+        """Every SaleItem that includes this product (a copy of the list)."""
+        return list(self._sale_items)
+
+    @property
+    def sales(self):
+        """Every Sale this product appears in (many-to-many)."""
+        return [item.sale for item in self._sale_items]
+
+    def link_sale_item(self, item):
+        """Called by Sale when an item for this product is added."""
+        self._sale_items.append(item)
+
+    def to_dict(self):
+        """Turn the product into a JSON-friendly dictionary."""
+        return {
+            "name": self._name,
+            "buy_price": self._buy_price,
+            "sell_price": self._sell_price,
+            "stock": self._stock,
+        }
