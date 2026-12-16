@@ -2,7 +2,6 @@ import datetime
 
 
 class Transaction:
-    """Base class for money records: every one has a date and an amount."""
 
     def __init__(self, transaction_date=None):
         self.date = transaction_date
