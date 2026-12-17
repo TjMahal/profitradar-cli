@@ -1,8 +1,15 @@
-from profitradar import reports
+from profitradar.cli import run
 from profitradar.storage import load_shop
 
-shop = load_shop()
-print("Revenue:", reports.total_revenue(shop))
-print("Operating profit:", reports.operating_profit(shop))
-for alert in reports.get_alerts(shop):
-    print(alert)
+
+def main():
+    try:
+        shop = load_shop()
+    except ValueError as error:
+        print(error)
+        return
+    run(shop)
+
+
+if __name__ == "__main__":
+    main()
